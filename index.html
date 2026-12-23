@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOGAN 的電路設計 — 個人電子電路知識庫與互動實驗室</title>
+  <meta name="description" content="GOGAN 的電路設計知識庫：收錄 RC 濾波、OPA 虛短虛斷、戴維寧等效、MOSFET 損耗與 BMS 背對背開關、Buck 降壓原理，附帶標準電路圖、公式推導、互動驗算與個人學習筆記。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f62fe'/%3E%3Cpath d='M4 16h4c0-4 2.5-6.5 4.5-6.5S17 12 17 16c0-4 2.5-6.5 4.5-6.5S26 12 26 16h2' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cline x1='8' y1='23' x2='24' y2='23' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Mobile Topbar -->
+  <header class="mobile-topbar">
+    <button id="btn-menu-open" class="icon-btn" type="button" aria-label="開啟章節目錄">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      目錄
+    </button>
+    <div class="mobile-brand">
+      <span>GOGAN 的電路設計</span>
+    </div>
+    <button id="btn-theme-mobile" class="icon-btn" type="button" aria-label="切換深淺主題">深色</button>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="電路知識庫目錄">
+      <div class="sidebar-header">
+        <button id="btn-brand-home" class="brand-btn" type="button" title="回到知識庫總覽">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12h3c0-3 2-5 3.5-5S12 9 12 12c0-3 2-5 3.5-5S19 9 19 12h3"/>
+              <line x1="6" y1="17" x2="18" y2="17"/>
+              <circle cx="6" cy="17" r="1.5" fill="currentColor"/>
+              <circle cx="18" cy="17" r="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">GOGAN 的電路設計</div>
+            <div class="brand-sub">CIRCUIT DESIGN LAB</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="sidebar-controls">
+        <div class="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="sidebar-search" class="search-input" type="search" placeholder="搜尋電路、公式、關鍵字..." autocomplete="off" />
+          <span class="search-kbd">/</span>
+        </div>
+        <div id="category-pills" class="cat-pills" role="group" aria-label="分類篩選"></div>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav" aria-label="章節列表"></nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-add-topic" class="btn-primary" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          新增學習電路主題
+        </button>
+        <div class="sidebar-footer-row">
+          <button id="btn-theme-toggle" class="icon-btn" type="button">切換深色</button>
+          <button id="btn-backup-open" class="icon-btn" type="button">備份 / 匯入</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Interactive Stage -->
+    <main id="main-stage" class="main-stage">
+      <div id="stage-inner" class="stage-inner"></div>
+    </main>
+  </div>
+
+  <!-- Modal: Add / Edit Custom Circuit Topic -->
+  <div id="modal-topic" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-topic-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modal-topic-title" class="modal-title">新增學習電路主題</h2>
+        <button id="btn-close-topic-modal" class="icon-btn" type="button" aria-label="關閉">關閉</button>
+      </div>
+      <form id="form-topic" class="modal-form">
+        <input type="hidden" id="topic-edit-id" value="" />
+        <div class="field">
+          <label class="field-label" for="topic-title">主題名稱 *</label>
+          <input id="topic-title" class="field-input" type="text" required placeholder="例如：Boost 升壓轉換器、LDO 壓差與 PSRR、PCB 佈線守則" />
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label class="field-label" for="topic-category">分類</label>
+            <select id="topic-category" class="field-select">
+              <option value="電源轉換">電源轉換</option>
+              <option value="類比濾波">類比濾波</option>
+              <option value="運算放大器">運算放大器</option>
+              <option value="電路分析">電路分析</option>
+              <option value="功率半導體">功率半導體</option>
+              <option value="PCB 與量測">PCB 與量測</option>
+              <option value="自訂筆記">自訂筆記</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="topic-tags">標籤（逗號分隔）</label>
+            <input id="topic-tags" class="field-input" type="text" placeholder="例如：DC-DC, 電感, Ripple" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="topic-summary">一句話摘要</label>
+          <input id="topic-summary" class="field-input" type="text" placeholder="核心概念或這篇筆記解決什麼問題" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="topic-formulas">核心公式（每行一條）</label>
+          <textarea id="topic-formulas" class="field-textarea mono" placeholder="Vout = Vin / (1 - D)&#10;ΔIL = (Vin · D) / (L · fsw)"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="topic-notes">原理推導與學習筆記（每行一點）</label>
+          <textarea id="topic-notes" class="field-textarea" placeholder="記下設計步驟、實作參數、Datasheet 規格或心得..."></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="topic-pitfalls">必防陷阱 / Debug 備忘（每行一點）</label>
+          <textarea id="topic-pitfalls" class="field-textarea" placeholder="例如：注意電感飽和電流 Isat、右半平面零點 RHPZ..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-cancel-topic" class="icon-btn" type="button">取消</button>
+          <button class="btn-primary" type="submit">儲存到知識庫</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Export / Import Notes & Custom Topics -->
+  <div id="modal-backup" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-backup-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modal-backup-title" class="modal-title">知識庫資料備份與同步</h2>
+        <button id="btn-close-backup-modal" class="icon-btn" type="button" aria-label="關閉">關閉</button>
+      </div>
+      <div class="prose-sm" style="margin-bottom: 14px;">
+        <p>你在瀏覽器中新增的<strong>自訂電路主題</strong>與<strong>各章節個人筆記</strong>會自動儲存在本機 <code>localStorage</code>。你可以隨時匯出 JSON 備份，或複製成程式碼貼進 GitHub Repo 的 <code>data/topics.js</code> 永久發布。</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+        <button id="btn-export-json" class="btn-primary" type="button">下載 JSON 備份</button>
+        <button id="btn-copy-js" class="icon-btn" type="button">複製 topics.js 片段</button>
+        <label class="icon-btn" style="cursor: pointer;">
+          匯入 JSON 備份
+          <input id="input-import-json" type="file" accept="application/json" style="display: none;" />
+        </label>
+      </div>
+      <div class="field">
+        <label class="field-label" for="backup-preview">資料預覽</label>
+        <textarea id="backup-preview" class="field-textarea mono" readonly rows="8"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/topics.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

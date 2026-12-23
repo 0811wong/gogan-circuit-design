@@ -1,0 +1,90 @@
+/**
+ * GOGAN 的電路設計 — 電路知識庫章節註冊表
+ *
+ * 如何新增永久章節（未來學習到新電路時）：
+ * 1. 直接在下方 EXTRA_TOPICS 陣列新增一個物件，或透過網頁內的「備份 / 匯入 → 複製 topics.js 片段」貼上。
+ * 2. 推送到 GitHub main 分支後，網站會自動顯示新章節並支援全文搜尋與分類篩選。
+ */
+
+window.GOGAN_TOPICS = {
+  // 5 大核心互動電路實驗室（內建專屬 SVG 電路圖與互動驗算器）
+  builtIn: [
+    {
+      id: 'rc',
+      num: '01',
+      title: 'RC 濾波器與截止頻率 fc',
+      shortTitle: 'RC 濾波與 fc',
+      category: '類比濾波',
+      tags: ['LPF', 'HPF', 'Bode Plot', '-3dB', 'RC'],
+      summary: '一階低通／高通標準畫法、波德圖 4 大標註重點、複數分壓推導與互動式頻率響應驗算。',
+      keywords: 'RC 低通 高通 濾波器 截止頻率 fc Bode 波德圖 -3dB -20dB/dec 相移 45度 時間常數 tau 論文 60Hz',
+      interactive: true,
+      updatedAt: '2026-12-23'
+    },
+    {
+      id: 'opa',
+      num: '02',
+      title: 'OPA 運算放大器：虛短・虛斷推導',
+      shortTitle: 'OPA 虛短虛斷推導',
+      category: '運算放大器',
+      tags: ['Virtual Short', 'Inverting', 'MCP6002', 'CMRR', 'BMS Shunt'],
+      summary: '掌握虛斷與虛短黃金法則，涵蓋反相、非反相、電壓隨耦器與 BMS 差動電流採樣放大器。',
+      keywords: 'OPA 運算放大器 虛短 虛斷 負回授 反相放大 非反相放大 電壓隨耦器 Buffer MCP6002 差動放大器 CMRR Shunt 電流採樣',
+      interactive: true,
+      updatedAt: '2026-12-23'
+    },
+    {
+      id: 'thevenin',
+      num: '03',
+      title: '分壓與戴維寧等效電路',
+      shortTitle: '分壓與戴維寧等效',
+      category: '電路分析',
+      tags: ['Thevenin', 'Loading Effect', '最大功率轉移', 'ADC'],
+      summary: '電源歸零口訣、三步驟等效圖解、負載效應（Loading Effect）即時計算與實務陷阱。',
+      keywords: '戴維寧 Thevenin 等效電路 Vth Rth 分壓 負載效應 Loading Effect 最大功率轉移 DMM6500 ADC 高阻抗',
+      interactive: true,
+      updatedAt: '2026-12-23'
+    },
+    {
+      id: 'mosfet',
+      num: '04',
+      title: 'MOSFET 損耗與 BMS 背對背開關',
+      shortTitle: 'MOSFET 損耗與 BMS',
+      category: '功率半導體',
+      tags: ['N-MOS', 'P-MOS', 'Body Diode', 'BMS OVP/UVP', 'RDS(on)'],
+      summary: '增強型 MOS 與寄生體二極體畫法、線性區 vs 飽和區陷阱、BMS 背對背保護模擬與導通／切換損耗計算。',
+      keywords: 'MOSFET N-MOS P-MOS 體二極體 Body Diode 線性區 歐姆區 飽和區 BMS 背對背 OVP UVP OCP 導通損耗 切換損耗 RDS(on) 並聯 BBU',
+      interactive: true,
+      updatedAt: '2026-12-23'
+    },
+    {
+      id: 'buck',
+      num: '05',
+      title: 'Buck 降壓轉換器原理與波形',
+      shortTitle: 'Buck 降壓電路原理',
+      category: '電源轉換',
+      tags: ['DC-DC', 'CCM', '伏秒平衡', 'Synchronous Buck', 'Dead Time'],
+      summary: 'Switch ON 儲能／OFF 續流電流路徑切換、CCM 波形即時模擬、伏秒平衡推導與同步整流面試重點。',
+      keywords: 'Buck 降壓轉換器 DC-DC PWM 佔空比 Duty CCM DCM 電感 伏秒平衡 Volt-Second 續流二極體 同步整流 Dead Time Shoot-Through ESR 漣波',
+      interactive: true,
+      updatedAt: '2026-12-23'
+    }
+  ],
+
+  /**
+   * 未來新增的永久文字／公式章節可放在這裡：
+   * 範例格式：
+   * {
+   *   id: 'boost-converter',
+   *   title: 'Boost 升壓轉換器',
+   *   category: '電源轉換',
+   *   tags: ['DC-DC', 'RHPZ'],
+   *   summary: '升壓拓撲原理、伏秒平衡與右半平面零點。',
+   *   formulas: ['Vout = Vin / (1 - D)', 'ΔIL = (Vin · D) / (L · fsw)'],
+   *   notes: ['ON 階段電感儲能，二極體反偏由電容供電給負載。', 'OFF 階段電感與輸入源串聯升壓對輸出充電。'],
+   *   pitfalls: ['注意 Duty 過大時寄生電阻會導致實際增益崩塌。', 'CCM 模式下存在右半平面零點 (RHPZ) 限制頻寬。'],
+   *   updatedAt: '2026-12-25'
+   * }
+   */
+  extra: []
+};
