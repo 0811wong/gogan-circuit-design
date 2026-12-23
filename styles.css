@@ -1219,6 +1219,193 @@ svg text {
   }
 }
 
+/* Engineering Comparison Tables */
+.eng-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.eng-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+  line-height: 1.55;
+}
+
+.eng-table thead th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: var(--bg-subtle);
+  border-bottom: 1.5px solid var(--border-strong);
+  padding: 9px 11px;
+  white-space: nowrap;
+}
+
+.eng-table tbody td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+  color: var(--ink-primary);
+}
+
+.eng-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.eng-table tbody tr:hover td {
+  background: var(--bg-subtle);
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.badge-ok {
+  background: var(--trace-on-soft);
+  color: var(--trace-on);
+  border-color: color-mix(in srgb, var(--trace-on) 30%, transparent);
+}
+
+.badge-warn {
+  background: var(--trace-off-soft);
+  color: var(--trace-off);
+  border-color: color-mix(in srgb, var(--trace-off) 32%, transparent);
+}
+
+.badge-err {
+  background: var(--trace-err-soft);
+  color: var(--trace-err);
+  border-color: color-mix(in srgb, var(--trace-err) 35%, transparent);
+}
+
+.badge-info {
+  background: var(--accent-soft);
+  color: var(--trace-accent);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* 3-Way Power Tree Architecture Comparison Grid */
+.arch-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.arch-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arch-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.arch-card-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.arch-metric {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--ink-primary);
+}
+
+.arch-metric-label {
+  color: var(--ink-secondary);
+}
+
+.arch-note {
+  font-size: 0.77rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 8px;
+  margin-top: auto;
+}
+
+/* Step Sizing Readout Grid (CH 07) */
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.step-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.step-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  margin-bottom: 6px;
+  color: var(--ink-primary);
+}
+
+.step-card-mono {
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+}
+
+.wire-hot {
+  stroke: var(--trace-err);
+  stroke-width: 3.4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 6 4;
+}
+
+.wire-dim {
+  stroke: var(--ink-muted);
+  stroke-width: 1.5;
+  opacity: 0.45;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 960px) {
+  .arch-compare-grid,
+  .step-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Print Support */
 @media print {
   .sidebar,

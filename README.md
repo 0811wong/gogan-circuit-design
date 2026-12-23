@@ -10,7 +10,9 @@
 | **CH 02** | OPA 運算放大器（虛短・虛斷推導） | 反相／非反相／電壓隨耦器（MCP6002）／BMS 差動放大器圖解與即時增益驗算 |
 | **CH 03** | 分壓與戴維寧等效電路 | 電源歸零三步驟圖解、負載效應（Loading Effect）誤差計量條與最大功率計算 |
 | **CH 04** | MOSFET 損耗與 BMS 背對背開關 | N-MOS/P-MOS 體二極體畫法、BMS 正常／OVP／UVP 保護模擬、導通與切換損耗計算 |
-| **CH 05** | Buck 降壓轉換器原理與波形 | Switch ON/OFF 電流路徑切換、CCM 波形與漣波 $\Delta I_L$ 即時模擬、伏秒平衡推導 |
+| **CH 05** | Buck 降壓穩壓器（控制與保護） | 非同步／同步拓撲與 PCB 熱迴路、CCM/DCM/Forced-CCM 波形、PWM/PFM、三大回授控制與 Pre-bias/UVLO 保護 |
+| **CH 06** | LDO 與 Buck + LDO 混合供電架構 | PMOS/NMOS 內部回授架構、壓差 $V_{do}$、熱阻溫升 $T_j$、PSRR/ESR 穩定度與三方案供電模擬器 |
+| **CH 07** | 非絕緣 Buck 實戰零件選型（高壓 DCM） | AC 90–264V→20V/0.2A 7 大元件選型計算器（$L_{crit}$、$t_{on,min}$ 峰值飽和檢核、斜率補償、Snubber 與佈局） |
 
 ## 未來如何擴充新電路知識
 

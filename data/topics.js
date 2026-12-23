@@ -7,7 +7,7 @@
  */
 
 window.GOGAN_TOPICS = {
-  // 5 大核心互動電路實驗室（內建專屬 SVG 電路圖與互動驗算器）
+  // 7 大核心互動電路實驗室（內建專屬 SVG 電路圖與互動驗算器）
   builtIn: [
     {
       id: 'rc',
@@ -60,12 +60,36 @@ window.GOGAN_TOPICS = {
     {
       id: 'buck',
       num: '05',
-      title: 'Buck 降壓轉換器原理與波形',
-      shortTitle: 'Buck 降壓電路原理',
+      title: 'Buck 降壓穩壓器：同步整流、控制模式與保護時序',
+      shortTitle: 'Buck 原理與控制保護',
       category: '電源轉換',
-      tags: ['DC-DC', 'CCM', '伏秒平衡', 'Synchronous Buck', 'Dead Time'],
-      summary: 'Switch ON 儲能／OFF 續流電流路徑切換、CCM 波形即時模擬、伏秒平衡推導與同步整流面試重點。',
-      keywords: 'Buck 降壓轉換器 DC-DC PWM 佔空比 Duty CCM DCM 電感 伏秒平衡 Volt-Second 續流二極體 同步整流 Dead Time Shoot-Through ESR 漣波',
+      tags: ['Sync vs Async', 'CCM / DCM', 'PWM / PFM', 'Current Mode', 'Pre-bias / UVLO'],
+      summary: '非同步與同步整流電流路徑（含 PCB Hot Loop 高 di/dt 迴路）、CCM/DCM 輕載波形、PWM/PFM 與三大回授控制（電壓／電流／滯回 COT）、保護機制與上電時序。',
+      keywords: 'Buck 降壓轉換器 DC-DC PWM PFM 佔空比 Duty CCM DCM Forced-CCM 伏秒平衡 續流二極體 同步整流 Dead Time Shoot-Through Hot Loop Cbypass 電壓模式 電流模式 滯回控制 漣波控制 COT TSD UVLO OCP SCP OVP Pre-bias 預偏置 軟啟動 Soft-Start Power Good Tracking 跟蹤 AM頻段 過衝 Overshoot',
+      interactive: true,
+      updatedAt: '2026-12-23'
+    },
+    {
+      id: 'ldo',
+      num: '06',
+      title: 'LDO 線性穩壓器原理與 Buck + LDO 混合供電架構',
+      shortTitle: 'LDO 與 Buck+LDO 架構',
+      category: '電源轉換',
+      tags: ['LDO', 'Dropout Vdo', 'PSRR', 'Thermal Tj', 'Buck + LDO'],
+      summary: 'PMOS/NMOS LDO 內部回授架構、壓差 Vdo 與熱阻溫升 Tj 推導、PSRR 高頻衰減與輸出電容 ESR 穩定度，以及單級 LDO / 單級 Buck / Buck+LDO 兩級供電互動對決。',
+      keywords: 'LDO 線性穩壓器 Linear Regulator Pass Element PMOS NMOS Charge Pump 誤差放大器 Vref 分壓 壓差 Dropout Vdo 靜態電流 Iq 效率 熱損耗 熱阻 thetaJA 接面溫度 Tj PSRR 電源拒斥比 漣波 ESR 極零點 穩定度 MLCC Buck+LDO Post-Regulator 兩級供電',
+      interactive: true,
+      updatedAt: '2026-12-23'
+    },
+    {
+      id: 'buck-design',
+      num: '07',
+      title: '非絕緣 Buck 實戰零件選型（高壓 DCM 設計流程）',
+      shortTitle: 'Buck 實戰零件選型',
+      category: '電源轉換',
+      tags: ['DCM 選型', '電感飽和 Ip', '斜率補償 Rcs', 'RC Snubber', '二級 LC'],
+      summary: '以高壓非絕緣降壓（AC 90–264V 轉 20V/0.2A）為例，完整推導輸入電容、DCM 臨界電感與最小導通時間峰值電流檢核、斜率補償檢流電阻、輸出電容阻抗與 EMI/Snubber 佈局對策。',
+      keywords: '非絕緣 Buck AC-DC 高壓降壓 DCM 電流不連續 trr 反向恢復 輸入電容 Cin 耐壓 電感計算 Lcrit 最小ON時間 ton_min 峰值電流 ILpeak 磁飽和 電流檢測電阻 Rcs 斜率補償 Slope Compensation 輸出電容 ESR 阻抗 漣波電流有效值 Irms 快速恢復二極體 RC Snubber 緩衝電路 二級LC濾波 PCB佈局',
       interactive: true,
       updatedAt: '2026-12-23'
     }
